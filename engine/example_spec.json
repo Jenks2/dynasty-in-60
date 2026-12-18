@@ -1,0 +1,61 @@
+{
+ "voice": "am_michael",
+ "speed": 1.1,
+ "beats": [
+  {
+   "say": "Every dynasty manager in December.",
+   "head": "EVERY DYNASTY MANAGER\nIN DECEMBER",
+   "big": "🎄",
+   "color": "red"
+  },
+  {
+   "say": "Gets eliminated in week fourteen.",
+   "head": "ELIMINATED",
+   "sub": "WEEK 14",
+   "big": "WK 14",
+   "color": "dark",
+   "cap": "Gets eliminated in week 14."
+  },
+  {
+   "say": "Immediately announces, I'm rebuilding.",
+   "head": "\"I'M REBUILDING\"",
+   "big": "🔨",
+   "color": "dark"
+  },
+  {
+   "say": "Sends fourteen trade offers in one night.",
+   "head": "SENDS TRADE OFFERS",
+   "sub": "ALL IN ONE NIGHT",
+   "big": "14",
+   "color": "dark",
+   "cap": "Sends 14 trade offers in one night."
+  },
+  {
+   "say": "Will only accept twenty twenty-seven picks.",
+   "head": "2027 PICKS ONLY",
+   "big": "2027",
+   "color": "green",
+   "cap": "Will only accept 2027 picks."
+  },
+  {
+   "say": "And says next year is definitely his year.",
+   "head": "\"NEXT YEAR IS\nMY YEAR\"",
+   "big": "🏆",
+   "color": "red"
+  },
+  {
+   "say": "Tag the league mate who does this.",
+   "head": "TAG YOUR\nLEAGUE MATE",
+   "big": "👇",
+   "color": "red"
+  }
+ ],
+ "broll": [
+  "../broll/D60_Stadium_Red_Fog_6s.mp4",
+  "../broll/D60_Player_Tunnel_6s.mp4",
+  "../broll/D60_Playbook_Routes_6s.mp4",
+  "../broll/D60_Football_Closeup_6s.mp4"
+ ],
+ "intro": "../brand/D60_Intro_Vertical.mp4",
+ "outro": "../brand/D60_Outro_Vertical.mp4"
+}

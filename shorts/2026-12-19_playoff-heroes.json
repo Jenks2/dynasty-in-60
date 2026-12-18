@@ -1,0 +1,21 @@
+{
+ "voice": "am_michael",
+ "speed": 1.1,
+ "beats": [
+  {"say": "Your first round pick isn't winning your fantasy playoffs. These guys are.", "head": "YOUR 1ST-ROUNDER\nISN'T WINNING", "sub": "THESE GUYS ARE", "big": "😂", "color": "red", "cap": "Your 1st-round pick isn't winning your playoffs. These guys are."},
+  {"say": "Jacory Croskey-Merritt. Top twenty running back, four straight games.", "head": "CROSKEY-MERRITT", "sub": "TOP-20 RB · 4 STRAIGHT", "big": "4", "color": "green", "cap": "Jacory Croskey-Merritt: top-20 RB, 4 straight games."},
+  {"say": "Pat Bryant. Thirty one and a half points in week thirteen.", "head": "PAT BRYANT", "sub": "WEEK 13", "big": "31.5", "color": "green", "cap": "Pat Bryant: 31.5 points in Week 13."},
+  {"say": "Xavier Hutchinson. Back to back top twenty four weeks for Houston.", "head": "XAVIER HUTCHINSON", "sub": "BACK-TO-BACK TOP-24", "big": "🔥", "color": "green", "cap": "Xavier Hutchinson: back-to-back top-24 weeks."},
+  {"say": "Meanwhile your stud is on the bench. Or I R.", "head": "YOUR STUD", "sub": "BENCH... OR IR", "big": "🤕", "color": "dark", "cap": "Meanwhile your stud is on the bench. Or IR."},
+  {"say": "And you'll still call it a genius roster build.", "head": "\"GENIUS\nROSTER BUILD\"", "big": "🧠", "color": "dark"},
+  {"say": "Who's your playoff hero? Drop him in the comments.", "head": "WHO'S YOUR\nPLAYOFF HERO?", "big": "👇", "color": "red"}
+ ],
+ "broll": [
+  "../broll/D60_Stadium_Red_Fog_6s.mp4",
+  "../broll/D60_Player_Tunnel_6s.mp4",
+  "../broll/D60_Playbook_Routes_6s.mp4",
+  "../broll/D60_Football_Closeup_6s.mp4"
+ ],
+ "intro": "../brand/D60_Intro_Vertical.mp4",
+ "outro": "../brand/D60_Outro_Vertical.mp4"
+}

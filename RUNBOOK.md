@@ -8,7 +8,7 @@ content_log.md        ← every Short made/posted, so topics don't repeat
 engine/make_short.py  ← free renderer (Kokoro voice + ffmpeg + Pillow)
 engine/example_spec.json
 broll/*.mp4           ← brand B-roll clips (720x1280, 6s each)
-brand/                ← banner, profile picture (d60_profile_v2.png), intro + outro videos
+brand/                ← banner, profile picture (d60_profile_v2.png), hi-res logo (d60_logo_3000.jpg / d60_logo_3000_transparent.png), intro + outro videos
 shorts/               ← finished MP4 + spec JSON for each Short
 ```
 

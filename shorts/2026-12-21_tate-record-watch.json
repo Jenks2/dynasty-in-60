@@ -1,0 +1,78 @@
+{
+ "voice": "am_michael",
+ "speed": 1.1,
+ "beats": [
+  {
+   "say": "A Buckeye is about to rewrite the Titans' rookie record book.",
+   "head": "BUCKEYE\nRECORD WATCH",
+   "big": "🌰",
+   "color": "red",
+   "clip": "../broll/D60_Stadium_Flyover_10s.mp4"
+  },
+  {
+   "say": "Carnell Tate. Number four overall pick, out of Ohio State.",
+   "cap": "Carnell Tate. #4 overall pick, out of Ohio State.",
+   "head": "CARNELL TATE",
+   "sub": "TITANS · PICK #4",
+   "big": "#4",
+   "color": "dark",
+   "clip": "../broll/D60_Player_Tunnel_6s.mp4"
+  },
+  {
+   "say": "Three straight hundred-yard games.",
+   "cap": "3 straight 100-yard games.",
+   "head": "3 STRAIGHT\n100-YARD GAMES",
+   "big": "3",
+   "color": "red",
+   "clip": "../broll/D60_Red_Light_Tunnel_5s.mp4"
+  },
+  {
+   "say": "Nine hundred eleven yards through eleven games.",
+   "cap": "911 yards through 11 games.",
+   "head": "911 YARDS",
+   "sub": "THROUGH 11 GAMES",
+   "big": "911",
+   "color": "dark",
+   "clip": "../broll/D60_War_Room_Screens_8s.mp4"
+  },
+  {
+   "say": "Just one hundred forty-one yards from A J Brown's Titans rookie record.",
+   "cap": "Just 141 yards from A.J. Brown's Titans rookie record.",
+   "head": "141 YARDS AWAY",
+   "sub": "A.J. BROWN: 1,051 (2019)",
+   "big": "141",
+   "color": "red"
+  },
+  {
+   "say": "Dynasty League Football already ranks him a top ten dynasty receiver.",
+   "cap": "DLF already ranks him a top-10 dynasty WR.",
+   "head": "DYNASTY WR10",
+   "sub": "PER DLF",
+   "big": "WR10",
+   "color": "green",
+   "clip": "../broll/D60_Playbook_Routes_6s.mp4"
+  },
+  {
+   "say": "My prediction: that record falls before the season ends.",
+   "head": "MY PREDICTION",
+   "sub": "RECORD FALLS THIS SEASON",
+   "big": "🔮",
+   "color": "dark"
+  },
+  {
+   "say": "Is Tate a top five dynasty receiver next year? Comment below.",
+   "cap": "Is Tate a top-5 dynasty WR next year? Comment below.",
+   "head": "TOP 5 DYNASTY WR\nNEXT YEAR?",
+   "big": "👇",
+   "color": "red"
+  }
+ ],
+ "broll": [
+  "../broll/D60_War_Room_Screens_8s.mp4",
+  "../broll/D60_Player_Tunnel_6s.mp4",
+  "../broll/D60_Red_Light_Tunnel_5s.mp4",
+  "../broll/D60_Playbook_Routes_6s.mp4"
+ ],
+ "badge": "../brand/d60_profile_v2.png",
+ "outro": "../brand/D60_Outro_Vertical.mp4"
+}

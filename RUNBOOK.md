@@ -7,7 +7,7 @@ RUNBOOK.md            ← this file (the scheduled task follows it)
 content_log.md        ← every Short made/posted, so topics don't repeat
 engine/make_short.py  ← free renderer (Kokoro voice + ffmpeg + Pillow)
 engine/example_spec.json
-broll/*.mp4           ← brand B-roll clips (720x1280, 6s each)
+broll/*.mp4           ← brand B-roll clips (720x1280, 24fps, no audio, 5–10s each; see B-roll library below)
 brand/                ← banner, profile picture (d60_profile_v2.png), intro + outro videos
 shorts/               ← finished MP4 + spec JSON for each Short
 ```
@@ -32,12 +32,25 @@ shorts/               ← finished MP4 + spec JSON for each Short
    `https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx` → `models/kokoro.onnx` and
    `https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin` → `models/voices.bin`; set env `KOKORO_DIR` to that models folder. ffmpeg is already installed.
 3. **Pick the topic:** read `content_log.md` (no repeats), web-search current dynasty/NFL/Ohio State news. Every name, team, ranking claim or date must come from a source opened this run; list the sources in the log. Mid-January onward: re-check which underclassmen declared for the 2027 draft.
-4. **Write the spec** in `shorts/YYYY-MM-DD_slug.json` (see `engine/example_spec.json`): 6–9 beats, 15–35 seconds of voice. Each beat: `say` (spoken; numbers as words), `cap` (caption with numerals), `head` (short ALL-CAPS headline), optional `sub`, `big` (number, short word or one emoji), `color` red|green|dark. Hook in beat 1, a question in the last beat. `broll` = the 4 clips (`../broll/...`). Always add `"outro": "../brand/D60_Outro_Vertical.mp4"`.
+4. **Write the spec** in `shorts/YYYY-MM-DD_slug.json` (see `engine/example_spec.json`): 6–9 beats, 15–35 seconds of voice. Each beat: `say` (spoken; numbers as words), `cap` (caption with numerals), `head` (short ALL-CAPS headline), optional `sub`, `big` (number, short word or one emoji), `color` red|green|dark. Hook in beat 1, a question in the last beat. `broll` = 4–5 clips from the B-roll library below (`../broll/...`), rotated so consecutive Shorts don't open on the same look; a beat can also pin a clip with `"clip"`. Always add `"outro": "../brand/D60_Outro_Vertical.mp4"`.
    **Intro A/B test** (see content_log.md): alternate between `"intro": "../brand/D60_Intro_Vertical.mp4"` and `"badge": "../brand/d60_profile_v2.png"` (no intro). Note which in the log.
 5. **Render:** `cd shorts && python3 ../engine/make_short.py SLUG.json SLUG.mp4`. Check 4–5 frames (text fits, nothing cut off). Keep the file under 50 MB (the script already caps it near 3.5 MB). Delete the `*_work` folder.
 6. **Push** the MP4 + spec + updated content_log.md to `main`.
 7. **Import into vidIQ:** `vidiq_video_upload` with url `https://raw.githubusercontent.com/Jenks2/dynasty-in-60/main/shorts/SLUG.mp4` (free). Then `vidiq_social_post_draft_create` with that uploadId, YouTube account `UCbiQsaMIpVN6SJki3vVoa2Q`, title (< ~50 chars, player name first when there is one), privacyStatus **public**, categoryId 17, the description (opener line + footer below), and 4–6 tags. Do NOT publish yet. Do not buy the optional paid "polish" edits; the video already has captions.
 8. **Ask Bobby:** send him the video file, title and description and ask him to reply **"post it"** (or what to change). Only after he approves that exact draft in the chat, call `vidiq_social_post_publish`, then confirm the live link with `vidiq_social_post_status` and add it to content_log.md.
+
+## B-roll library
+| Clip | Look | Best for |
+|---|---|---|
+| D60_Stadium_Red_Fog_6s | red-fog stadium | any beat |
+| D60_Player_Tunnel_6s | player walking out of tunnel | hype / buy beats |
+| D60_Playbook_Routes_6s | playbook route diagrams | explaining / ranking beats |
+| D60_Football_Closeup_6s | football close-up | any beat |
+| D60_Stadium_Flyover_10s | aerial push-in to a stadium with the D60 logo at midfield | beat 1 hook (pin with `"clip"`) or the last CTA beat |
+| D60_War_Room_Screens_8s | dark draft war room, wall of stat charts | stats, rankings, trade-value, Buy/Sell beats |
+| D60_Red_Light_Tunnel_5s | red light streaks rushing at camera | "breaking" / hot take / big-number reveal beats |
+
+New clips: convert to match before adding — `ffmpeg -i IN.mp4 -an -vf "scale=720:1280:force_original_aspect_ratio=increase,crop=720:1280,fps=24,setsar=1,format=yuv420p" -c:v libx264 -preset veryfast -crf 21 -movflags +faststart broll/D60_Name_Ns.mp4`, then add a row here.
 
 Description footer:
 ```

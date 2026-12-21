@@ -1,0 +1,83 @@
+{
+ "voice": "am_michael",
+ "speed": 1.1,
+ "beats": [
+  {
+   "say": "Three superflex quarterbacks. One buy, one buy low, one sell.",
+   "head": "SUPERFLEX QBs\nBUY · SELL",
+   "sub": "MOVE BEFORE THE OFFSEASON",
+   "big": "🚨",
+   "color": "red",
+   "clip": "../broll/D60_Red_Light_Tunnel_5s.mp4"
+  },
+  {
+   "say": "Buy Cam Ward. In November: seven touchdowns, one pick, and a top ten passer rating.",
+   "cap": "BUY Cam Ward. November: 7 TDs, 1 INT, a top-10 passer rating.",
+   "head": "BUY: CAM WARD",
+   "sub": "TITANS · NOV: 7 TD, 1 INT",
+   "big": "7:1",
+   "color": "green",
+   "clip": "../broll/D60_Player_Tunnel_6s.mp4"
+  },
+  {
+   "say": "Footballguys just raised his trade value from twelve to seventeen.",
+   "cap": "Footballguys raised his trade value from 12 to 17.",
+   "head": "VALUE RISING",
+   "sub": "FOOTBALLGUYS: 12 TO 17",
+   "big": "📈",
+   "color": "dark",
+   "clip": "../broll/D60_War_Room_Screens_8s.mp4"
+  },
+  {
+   "say": "Buy low on Drake Maye. Broken fibula, but no surgery.",
+   "cap": "BUY LOW on Drake Maye. Broken fibula, but no surgery.",
+   "head": "BUY LOW:\nDRAKE MAYE",
+   "sub": "PATRIOTS · NO SURGERY",
+   "big": "🛒",
+   "color": "green",
+   "clip": "../broll/D60_Football_Closeup_6s.mp4"
+  },
+  {
+   "say": "His value fell from forty five to thirty eight. That's your window.",
+   "cap": "His value fell from 45 to 38. That's your window.",
+   "head": "45 TO 38",
+   "sub": "FOOTBALLGUYS SF VALUE",
+   "big": "-7",
+   "color": "red",
+   "clip": "../broll/D60_War_Room_Screens_8s.mp4"
+  },
+  {
+   "say": "Sell Fernando Mendoza. Two hundred eleven yards, zero touchdowns, five sacks.",
+   "cap": "SELL Fernando Mendoza: 211 yards, 0 TDs, 5 sacks.",
+   "head": "SELL:\nFERNANDO MENDOZA",
+   "sub": "RAIDERS · 211 YDS · 0 TD",
+   "big": "0",
+   "color": "red",
+   "clip": "../broll/D60_Playbook_Routes_6s.mp4"
+  },
+  {
+   "say": "Yet his value climbed from twenty two to twenty six. Cash in now.",
+   "cap": "Yet his value climbed from 22 to 26. Cash in now.",
+   "head": "SELL THE BUMP",
+   "sub": "FOOTBALLGUYS: 22 TO 26",
+   "big": "💰",
+   "color": "dark"
+  },
+  {
+   "say": "Who are you buying? Ward, Maye, or Mendoza? Comment below.",
+   "head": "WHO ARE\nYOU BUYING?",
+   "sub": "WARD · MAYE · MENDOZA",
+   "big": "👇",
+   "color": "red",
+   "clip": "../broll/D60_Stadium_Flyover_10s.mp4"
+  }
+ ],
+ "broll": [
+  "../broll/D60_Stadium_Red_Fog_6s.mp4",
+  "../broll/D60_War_Room_Screens_8s.mp4",
+  "../broll/D60_Playbook_Routes_6s.mp4",
+  "../broll/D60_Football_Closeup_6s.mp4"
+ ],
+ "intro": "../brand/D60_Intro_Vertical.mp4",
+ "outro": "../brand/D60_Outro_Vertical.mp4"
+}

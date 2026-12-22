@@ -19,28 +19,28 @@
    "clip": "../broll/D60_Player_Tunnel_6s.mp4"
   },
   {
-   "say": "Three straight hundred-yard games.",
-   "cap": "3 straight 100-yard games.",
+   "say": "He just strung together three straight hundred-yard games.",
+   "cap": "He just strung together 3 straight 100-yard games.",
    "head": "3 STRAIGHT\n100-YARD GAMES",
    "big": "3",
    "color": "red",
    "clip": "../broll/D60_Red_Light_Tunnel_5s.mp4"
   },
   {
-   "say": "Nine hundred eleven yards through eleven games.",
-   "cap": "911 yards through 11 games.",
-   "head": "911 YARDS",
-   "sub": "THROUGH 11 GAMES",
-   "big": "911",
+   "say": "Nine hundred thirty two yards so far.",
+   "cap": "932 yards so far.",
+   "head": "932 YARDS",
+   "sub": "AND COUNTING",
+   "big": "932",
    "color": "dark",
    "clip": "../broll/D60_War_Room_Screens_8s.mp4"
   },
   {
-   "say": "Just one hundred forty-one yards from A J Brown's Titans rookie record.",
-   "cap": "Just 141 yards from A.J. Brown's Titans rookie record.",
-   "head": "141 YARDS AWAY",
+   "say": "Just one hundred nineteen yards from A J Brown's Titans rookie record.",
+   "cap": "Just 119 yards from A.J. Brown's Titans rookie record.",
+   "head": "119 YARDS AWAY",
    "sub": "A.J. BROWN: 1,051 (2019)",
-   "big": "141",
+   "big": "119",
    "color": "red"
   },
   {
@@ -53,9 +53,18 @@
    "clip": "../broll/D60_Playbook_Routes_6s.mp4"
   },
   {
-   "say": "My prediction: that record falls before the season ends.",
+   "say": "But a low grade ankle sprain has him week to week, with three games left.",
+   "cap": "But a low-grade ankle sprain has him week-to-week, with 3 games left.",
+   "head": "ANKLE SPRAIN",
+   "sub": "WEEK-TO-WEEK · 3 GAMES LEFT",
+   "big": "🤕",
+   "color": "dark",
+   "clip": "../broll/D60_Football_Closeup_6s.mp4"
+  },
+  {
+   "say": "My prediction: if he's back in time, that record still falls.",
    "head": "MY PREDICTION",
-   "sub": "RECORD FALLS THIS SEASON",
+   "sub": "IF HE'S BACK, IT FALLS",
    "big": "🔮",
    "color": "dark"
   },

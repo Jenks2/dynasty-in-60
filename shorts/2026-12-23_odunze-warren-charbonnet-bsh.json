@@ -1,0 +1,82 @@
+{
+ "voice": "am_michael",
+ "speed": 1.1,
+ "beats": [
+  {
+   "say": "One buy, one sell, one hold, before the offseason.",
+   "head": "BUY · SELL · HOLD",
+   "sub": "BEFORE THE OFFSEASON",
+   "big": "🚨",
+   "color": "red",
+   "clip": "../broll/D60_War_Room_Screens_8s.mp4"
+  },
+  {
+   "say": "Buy Rome Odunze. Eight fifty two yards entering week fifteen.",
+   "cap": "BUY Rome Odunze. 852 yards entering Week 15.",
+   "head": "BUY:\nROME ODUNZE",
+   "sub": "BEARS · 852 YDS · 5 TD",
+   "big": "852",
+   "color": "green",
+   "clip": "../broll/D60_Player_Tunnel_6s.mp4"
+  },
+  {
+   "say": "Keep Trade Cut moved him from W R thirty three to twenty four.",
+   "cap": "KeepTradeCut moved him from WR33 to WR24.",
+   "head": "WR33 TO WR24",
+   "sub": "KEEPTRADECUT",
+   "big": "📈",
+   "color": "dark"
+  },
+  {
+   "say": "Sell Jaylen Warren. Under ten points in five of his last six.",
+   "cap": "SELL Jaylen Warren. Under 10 PPR points in 5 of his last 6.",
+   "head": "SELL:\nJAYLEN WARREN",
+   "sub": "STEELERS · AGE 28",
+   "big": "5 of 6",
+   "color": "red",
+   "clip": "../broll/D60_Football_Closeup_6s.mp4"
+  },
+  {
+   "say": "No touchdown since week eight. Rico Dowdle outplayed him.",
+   "cap": "No TD since Week 8. Rico Dowdle outplayed him in Week 15.",
+   "head": "NO TD SINCE WK 8",
+   "sub": "DOWDLE OUTPLAYED HIM",
+   "big": "0",
+   "color": "red",
+   "clip": "../broll/D60_Red_Light_Tunnel_5s.mp4"
+  },
+  {
+   "say": "Hold Zach Charbonnet. One eleven and two scores against Dallas.",
+   "cap": "HOLD Zach Charbonnet: 111 yards, 2 TDs vs Dallas.",
+   "head": "HOLD:\nZACH CHARBONNET",
+   "sub": "SEAHAWKS · WORKHORSE",
+   "big": "111",
+   "color": "dark",
+   "clip": "../broll/D60_Playbook_Routes_6s.mp4"
+  },
+  {
+   "say": "A concussion Saturday? Don't sell him low.",
+   "cap": "A concussion Saturday? Don't sell him low.",
+   "head": "DON'T SELL LOW",
+   "sub": "CONCUSSION VS EAGLES",
+   "big": "✋",
+   "color": "dark"
+  },
+  {
+   "say": "Buy Odunze, or sell Warren? Comment below.",
+   "head": "WHAT'S\nYOUR MOVE?",
+   "sub": "ODUNZE · WARREN · CHARBONNET",
+   "big": "👇",
+   "color": "red",
+   "clip": "../broll/D60_Stadium_Flyover_10s.mp4"
+  }
+ ],
+ "broll": [
+  "../broll/D60_Stadium_Red_Fog_6s.mp4",
+  "../broll/D60_War_Room_Screens_8s.mp4",
+  "../broll/D60_Playbook_Routes_6s.mp4",
+  "../broll/D60_Football_Closeup_6s.mp4"
+ ],
+ "badge": "../brand/d60_profile_v2.png",
+ "outro": "../brand/D60_Outro_Vertical.mp4"
+}

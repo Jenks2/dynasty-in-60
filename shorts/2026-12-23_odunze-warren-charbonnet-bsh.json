@@ -11,7 +11,7 @@
    "clip": "../broll/D60_War_Room_Screens_8s.mp4"
   },
   {
-   "say": "Buy Rome Odunze. Eight fifty two yards entering week fifteen.",
+   "say": "Buy Rome Oh-doon-zay. Eight fifty two yards entering week fifteen.",
    "cap": "BUY Rome Odunze. 852 yards entering Week 15.",
    "head": "BUY:\nROME ODUNZE",
    "sub": "BEARS · 852 YDS · 5 TD",
@@ -46,7 +46,7 @@
    "clip": "../broll/D60_Red_Light_Tunnel_5s.mp4"
   },
   {
-   "say": "Hold Zach Charbonnet. One eleven and two scores against Dallas.",
+   "say": "Hold Zach Shar-buh-nay. One eleven and two scores against Dallas.",
    "cap": "HOLD Zach Charbonnet: 111 yards, 2 TDs vs Dallas.",
    "head": "HOLD:\nZACH CHARBONNET",
    "sub": "SEAHAWKS · WORKHORSE",
@@ -63,12 +63,13 @@
    "color": "dark"
   },
   {
-   "say": "Buy Odunze, or sell Warren? Comment below.",
+   "say": "Buy Oh-doon-zay, or sell Warren? Comment below.",
    "head": "WHAT'S\nYOUR MOVE?",
    "sub": "ODUNZE · WARREN · CHARBONNET",
    "big": "👇",
    "color": "red",
-   "clip": "../broll/D60_Stadium_Flyover_10s.mp4"
+   "clip": "../broll/D60_Stadium_Flyover_10s.mp4",
+   "cap": "Buy Odunze, or sell Warren? Comment below."
   }
  ],
  "broll": [

@@ -7,7 +7,7 @@ RUNBOOK.md            ← this file (the scheduled task follows it)
 content_log.md        ← every Short made/posted, so topics don't repeat
 engine/make_short.py  ← free renderer (Kokoro voice + ffmpeg + Pillow)
 engine/example_spec.json
-broll/*.mp4           ← brand B-roll clips (720x1280, 24fps, no audio, 5–10s each; see B-roll library below)
+broll/*.mp4           ← brand B-roll clips (720x1280 24fps or 1080x1920 30fps, no audio, 5–10s each; see B-roll library below)
 brand/                ← banner, profile picture (d60_profile_v2.png), intro + outro videos
 shorts/               ← finished MP4 + spec JSON for each Short
 ```
@@ -49,11 +49,13 @@ shorts/               ← finished MP4 + spec JSON for each Short
 | D60_Stadium_Flyover_10s | aerial push-in to a stadium with the D60 logo at midfield | beat 1 hook (pin with `"clip"`) or the last CTA beat |
 | D60_War_Room_Screens_8s | dark draft war room, wall of stat charts | stats, rankings, trade-value, Buy/Sell beats |
 | D60_Red_Light_Tunnel_5s | red light streaks rushing at camera | "breaking" / hot take / big-number reveal beats |
-| D60_Stadium_Lights_5s | animated night field under sweeping stadium lights | hook or scene-setting beats |
-| D60_Spinning_Football_5s | animated spinning football, blue glow | any beat, quick transitions between players |
-| D60_Red_Streaks_Transition_5s | animated red streaks over a blue/black glow | topic changes, "breaking" / hot take beats |
-| D60_Fantasy_Analytics_5s | animated line + bar charts (red/green, no real numbers) | stats, rankings, Buy/Sell beats |
-| D60_Touchdown_Celebration_5s | animated goalpost, football and confetti burst, blue glow | winners, "buy" calls, celebration or last CTA beat |
+| D60_Stadium_Lights_5s | black turf stadium, sweeping white/red light beams, red fog (loops) | hook or scene-setting beats |
+| D60_Spinning_Football_5s | 3D leather football spinning in a red ring (loops) | any beat, moving between players |
+| D60_Red_Streaks_Transition_5s | red light streaks on black, white-hot wipe at 2.5s (loops) | topic changes, "breaking" / hot take beats |
+| D60_Fantasy_Analytics_5s | floating red/white chart dashboard, no real numbers (loops) | stats, rankings, Buy/Sell beats |
+| D60_Touchdown_Celebration_5s | ball flies through the uprights at 1s, then flash + confetti (does not loop; use on beats under 5s) | winners, "buy" calls, last CTA beat |
+
+The last five clips above are 1080x1920, 30fps, drawn by `engine/make_broll.c` (scenes A–E, in table order).
 
 New clips: convert to match before adding — `ffmpeg -i IN.mp4 -an -vf "scale=720:1280:force_original_aspect_ratio=increase,crop=720:1280,fps=24,setsar=1,format=yuv420p" -c:v libx264 -preset veryfast -crf 21 -movflags +faststart broll/D60_Name_Ns.mp4`, then add a row here.
 

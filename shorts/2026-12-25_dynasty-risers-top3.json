@@ -1,0 +1,67 @@
+{
+ "voice": "am_michael",
+ "speed": 1.1,
+ "beats": [
+  {
+   "say": "Three dynasty risers to buy before twenty twenty seven.",
+   "cap": "3 dynasty risers to buy before 2027.",
+   "head": "3 DYNASTY RISERS",
+   "sub": "BUY BEFORE 2027",
+   "big": "📈",
+   "color": "red",
+   "clip": "../broll/D60_Stadium_Lights_5s.mp4"
+  },
+  {
+   "say": "Number three: K C Con-sep-see-own. W R sixteen since Shedeur took over.",
+   "cap": "#3: KC Concepcion. WR16 since Shedeur took over.",
+   "head": "#3: KC CONCEPCION",
+   "sub": "BROWNS · ROOKIE · PICK 24",
+   "big": "WR16",
+   "color": "green",
+   "clip": "../broll/D60_Rookie_Spotlight_5s.mp4"
+  },
+  {
+   "say": "Number two: Ted Hurst the third. Six catches and two touchdowns at Baltimore.",
+   "cap": "#2: Ted Hurst III. 6 catches, 2 TDs at Baltimore.",
+   "head": "#2: TED HURST III",
+   "sub": "BUCS ROOKIE · 6-4 · 4.42",
+   "big": "2 TD",
+   "color": "green",
+   "clip": "../broll/D60_Spinning_Football_5s.mp4"
+  },
+  {
+   "say": "Number one: Shedeur Sanders. Thirty of thirty three against Atlanta.",
+   "cap": "#1: Shedeur Sanders. 30 of 33 vs. Atlanta.",
+   "head": "#1: SHEDEUR SANDERS",
+   "sub": "BROWNS · 30/33 VS ATL",
+   "big": "30/33",
+   "color": "green",
+   "clip": "../broll/D60_Player_Tunnel_6s.mp4"
+  },
+  {
+   "say": "His P F F passing grade jumped from forty two to seventy nine.",
+   "cap": "His PFF passing grade jumped from 42 to 79.",
+   "head": "PFF GRADE",
+   "sub": "2025: 42.3 · 2026: 79.1",
+   "big": "79",
+   "color": "dark",
+   "clip": "../broll/D60_Stock_Up_5s.mp4"
+  },
+  {
+   "say": "Who's your number one? Comment below.",
+   "head": "WHO'S YOUR #1?",
+   "sub": "SANDERS · HURST · CONCEPCION",
+   "big": "👇",
+   "color": "red",
+   "clip": "../broll/D60_Touchdown_Celebration_5s.mp4"
+  }
+ ],
+ "broll": [
+  "../broll/D60_Stadium_Lights_5s.mp4",
+  "../broll/D60_Fantasy_Analytics_5s.mp4",
+  "../broll/D60_Spinning_Football_5s.mp4",
+  "../broll/D60_Red_Streaks_Transition_5s.mp4"
+ ],
+ "intro": "../brand/D60_Intro_Vertical.mp4",
+ "outro": "../brand/D60_Outro_Vertical.mp4"
+}

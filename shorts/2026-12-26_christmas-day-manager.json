@@ -1,0 +1,22 @@
+{
+ "voice": "am_michael",
+ "speed": 1.1,
+ "beats": [
+  {"say": "Every fantasy manager on Christmas Day.", "head": "EVERY FANTASY MANAGER\nON CHRISTMAS DAY", "big": "🎄", "color": "red", "clip": "../broll/D60_Stadium_Red_Fog_6s.mp4"},
+  {"say": "Opens one gift. Checks the Packers Bears score.", "head": "OPENS 1 GIFT", "sub": "CHECKS PACKERS-BEARS", "big": "🎁", "color": "dark", "cap": "Opens 1 gift. Checks the Packers-Bears score."},
+  {"say": "Skips Christmas dinner for Bills at Broncos.", "head": "SKIPS DINNER", "sub": "BILLS AT BRONCOS", "big": "🍗", "color": "dark"},
+  {"say": "Grandma asks how you're doing. You say, my flex plays in the night game.", "head": "\"MY FLEX PLAYS\nIN THE NIGHT GAME\"", "big": "👵", "color": "dark"},
+  {"say": "Refreshes the app forty times during Rams at Seahawks.", "head": "REFRESHES THE APP", "sub": "RAMS AT SEAHAWKS", "big": "40", "color": "dark", "cap": "Refreshes the app 40 times during Rams at Seahawks.", "clip": "../broll/D60_Fantasy_Analytics_5s.mp4"},
+  {"say": "Loses by half a point. Blames the stat correction.", "head": "LOSES BY 0.5", "sub": "BLAMES THE STAT CORRECTION", "big": "💀", "color": "red", "cap": "Loses by 0.5. Blames the stat correction.", "clip": "../broll/D60_Stock_Down_5s.mp4"},
+  {"say": "Then sends three trade offers before dessert.", "head": "TRADE OFFERS\nBEFORE DESSERT", "big": "🥧", "color": "green", "cap": "Then sends 3 trade offers before dessert.", "clip": "../broll/D60_Trade_Swap_5s.mp4"},
+  {"say": "Did your Christmas Day guys show up? Tell me in the comments.", "head": "DID YOUR GUYS\nSHOW UP?", "big": "👇", "color": "red"}
+ ],
+ "broll": [
+  "../broll/D60_Stadium_Red_Fog_6s.mp4",
+  "../broll/D60_Football_Closeup_6s.mp4",
+  "../broll/D60_Player_Tunnel_6s.mp4",
+  "../broll/D60_Spinning_Football_5s.mp4"
+ ],
+ "badge": "../brand/d60_profile_v2.png",
+ "outro": "../brand/D60_Outro_Vertical.mp4"
+}

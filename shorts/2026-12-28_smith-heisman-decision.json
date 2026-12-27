@@ -1,0 +1,83 @@
+{
+ "voice": "am_michael",
+ "speed": 1.1,
+ "beats": [
+  {
+   "say": "The Heisman winner might not be in your twenty twenty seven rookie draft.",
+   "cap": "The Heisman winner might not be in your 2027 rookie draft.",
+   "head": "HEISMAN WINNER\nUNDECIDED",
+   "big": "🏆",
+   "color": "red",
+   "clip": "../broll/D60_Stadium_Lights_5s.mp4"
+  },
+  {
+   "say": "Jeremiah Smith. Fifteen seventy two yards, twenty touchdowns. Both led the nation.",
+   "cap": "Jeremiah Smith. 1,572 yards, 20 TDs. Both led the nation.",
+   "head": "JEREMIAH SMITH",
+   "sub": "OHIO STATE · WR",
+   "big": "20",
+   "color": "dark",
+   "clip": "../broll/D60_Player_Tunnel_6s.mp4"
+  },
+  {
+   "say": "Named on ninety six percent of Heisman ballots. A record.",
+   "cap": "Named on 96% of Heisman ballots. A record.",
+   "head": "HIGHEST EVER",
+   "sub": "96.35% OF BALLOTS",
+   "big": "96%",
+   "color": "red",
+   "clip": "../broll/D60_Fantasy_Analytics_5s.mp4"
+  },
+  {
+   "say": "But he hasn't declared. His words: I might come back.",
+   "cap": "But he hasn't declared. His words: \"I might come back.\"",
+   "head": "NOT DECLARED",
+   "sub": "\"I MIGHT COME BACK\"",
+   "big": "🤔",
+   "color": "dark",
+   "clip": "../broll/D60_Red_Streaks_Transition_5s.mp4"
+  },
+  {
+   "say": "And Julian Sayin is returning to Ohio State. Cross him off your rookie board.",
+   "cap": "And Julian Sayin is returning to Ohio State. Cross him off your rookie board.",
+   "head": "SAYIN RETURNS",
+   "sub": "OFF THE 2027 CLASS",
+   "big": "❌",
+   "color": "dark",
+   "clip": "../broll/D60_Football_Closeup_6s.mp4"
+  },
+  {
+   "say": "Kalshi still gives Smith an eighty two percent chance to declare.",
+   "cap": "Kalshi still gives Smith an 82% chance to declare.",
+   "head": "82% TO DECLARE",
+   "sub": "PER KALSHI",
+   "big": "82%",
+   "color": "red",
+   "clip": "../broll/D60_Rookie_Spotlight_5s.mp4"
+  },
+  {
+   "say": "My prediction: he declares, and he's still the rookie one point oh one.",
+   "cap": "My prediction: he declares, and he's still the rookie 1.01.",
+   "head": "MY PREDICTION",
+   "sub": "HE DECLARES · STILL THE 1.01",
+   "big": "🔮",
+   "color": "green",
+   "clip": "../broll/D60_Touchdown_Celebration_5s.mp4"
+  },
+  {
+   "say": "If he stays in school, who's your new one point oh one? Comment below.",
+   "cap": "If he stays in school, who's your new 1.01? Comment below.",
+   "head": "WHO'S YOUR\nNEW 1.01?",
+   "big": "👇",
+   "color": "red"
+  }
+ ],
+ "broll": [
+  "../broll/D60_Stadium_Red_Fog_6s.mp4",
+  "../broll/D60_Rookie_Spotlight_5s.mp4",
+  "../broll/D60_Spinning_Football_5s.mp4",
+  "../broll/D60_Fantasy_Analytics_5s.mp4"
+ ],
+ "intro": "../brand/D60_Intro_Vertical.mp4",
+ "outro": "../brand/D60_Outro_Vertical.mp4"
+}

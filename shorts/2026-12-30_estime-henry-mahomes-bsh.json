@@ -1,0 +1,85 @@
+{
+ "voice": "am_michael",
+ "speed": 1.1,
+ "beats": [
+  {
+   "say": "One buy, one sell, one hold, before week seventeen.",
+   "cap": "One buy, one sell, one hold, before Week 17.",
+   "head": "BUY · SELL · HOLD",
+   "sub": "BEFORE WEEK 17",
+   "big": "🚨",
+   "color": "red",
+   "clip": "../broll/D60_Red_Streaks_Transition_5s.mp4"
+  },
+  {
+   "say": "Buy Audric Es-tee-may. Two touchdowns in each of his last two games.",
+   "cap": "BUY Audric Estime. 2 TDs in each of his last 2 games.",
+   "head": "BUY:\nAUDRIC ESTIME",
+   "sub": "SAINTS · 2 TD · 2 STRAIGHT",
+   "big": "4 TD",
+   "color": "green",
+   "clip": "../broll/D60_Stock_Up_5s.mp4"
+  },
+  {
+   "say": "Top twelve in weeks fifteen and sixteen. Only seven backs did that.",
+   "cap": "Top-12 RB in Weeks 15 and 16. Only 7 backs did that.",
+   "head": "TOP 12 TWICE",
+   "sub": "WEEKS 15 & 16",
+   "big": "7",
+   "color": "dark",
+   "clip": "../broll/D60_Fantasy_Analytics_5s.mp4"
+  },
+  {
+   "say": "Sell Derrick Henry. Seventeen carries, twenty four yards against Cleveland.",
+   "cap": "SELL Derrick Henry. 17 carries, 24 yards vs Cleveland.",
+   "head": "SELL:\nDERRICK HENRY",
+   "sub": "RAVENS · 17 CAR · 24 YDS",
+   "big": "24",
+   "color": "red",
+   "clip": "../broll/D60_Stock_Down_5s.mp4"
+  },
+  {
+   "say": "Under forty rushing yards three straight games. Plus a fumble returned for a score.",
+   "cap": "Under 40 rushing yards 3 straight games. Plus a fumble returned for a TD.",
+   "head": "3 STRAIGHT\nUNDER 40",
+   "sub": "FUMBLE RETURNED FOR TD",
+   "big": "📉",
+   "color": "red"
+  },
+  {
+   "say": "Hold Patrick Mahomes. One oh nine yards versus the Patriots, his fewest in a healthy game.",
+   "cap": "HOLD Patrick Mahomes. 109 yards vs the Patriots, his fewest in a healthy game.",
+   "head": "HOLD:\nPATRICK MAHOMES",
+   "sub": "CHIEFS · 13 OF 27 · 109 YDS",
+   "big": "109",
+   "color": "dark",
+   "clip": "../broll/D60_Football_Closeup_6s.mp4"
+  },
+  {
+   "say": "Twelve straight games with a different line. Don't sell him low.",
+   "cap": "12 straight games with a different O-line. Don't sell him low.",
+   "head": "DON'T SELL LOW",
+   "sub": "12 STRAIGHT NEW O-LINES",
+   "big": "✋",
+   "color": "dark",
+   "clip": "../broll/D60_Playbook_Routes_6s.mp4"
+  },
+  {
+   "say": "Buy Es-tee-may, or sell Henry? Comment below.",
+   "cap": "Buy Estime, or sell Henry? Comment below.",
+   "head": "WHAT'S\nYOUR MOVE?",
+   "sub": "ESTIME · HENRY · MAHOMES",
+   "big": "👇",
+   "color": "red",
+   "clip": "../broll/D60_Touchdown_Celebration_5s.mp4"
+  }
+ ],
+ "broll": [
+  "../broll/D60_Stadium_Red_Fog_6s.mp4",
+  "../broll/D60_Fantasy_Analytics_5s.mp4",
+  "../broll/D60_Playbook_Routes_6s.mp4",
+  "../broll/D60_Football_Closeup_6s.mp4"
+ ],
+ "badge": "../brand/d60_profile_v2.png",
+ "outro": "../brand/D60_Outro_Vertical.mp4"
+}

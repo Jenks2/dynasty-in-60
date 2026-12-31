@@ -1,0 +1,68 @@
+{
+ "voice": "am_michael",
+ "speed": 1.1,
+ "beats": [
+  {
+   "say": "Three players chasing history.",
+   "cap": "3 players chasing history.",
+   "head": "3 RECORDS\nON THE LINE",
+   "sub": "BEFORE THE SEASON ENDS",
+   "big": "🔥",
+   "color": "red",
+   "clip": "../broll/D60_Stadium_Red_Fog_6s.mp4"
+  },
+  {
+   "say": "Number three: Chuba Hubbard. Eighteen rushing T Ds, tied for the Panthers record.",
+   "cap": "#3: Chuba Hubbard. 18 rushing TDs, tied for the Panthers record.",
+   "head": "#3: CHUBA HUBBARD",
+   "sub": "PANTHERS · TIES D. WILLIAMS",
+   "big": "18 TD",
+   "color": "dark",
+   "clip": "../broll/D60_Spinning_Football_5s.mp4"
+  },
+  {
+   "say": "Number two: Dee-Andre Swift. Fourteen rushing T Ds, tied with Walter Payton.",
+   "cap": "#2: D'Andre Swift. 14 rushing TDs, tied with Walter Payton.",
+   "head": "#2: D'ANDRE SWIFT",
+   "sub": "BEARS · TIES PAYTON & SAYERS",
+   "big": "14 TD",
+   "color": "dark",
+   "clip": "../broll/D60_Player_Tunnel_6s.mp4"
+  },
+  {
+   "say": "Number one: Buckeye Jaxon Smith In-jig-buh. Seventeen thirty four yards.",
+   "cap": "#1: Buckeye Jaxon Smith-Njigba. 1,734 yards.",
+   "head": "#1: JAXON\nSMITH-NJIGBA",
+   "sub": "SEAHAWKS · OHIO STATE",
+   "big": "1,734",
+   "color": "green",
+   "clip": "../broll/D60_Stock_Up_5s.mp4"
+  },
+  {
+   "say": "Two thirty one more in two games breaks Megatron's record.",
+   "cap": "231 more in 2 games breaks Megatron's record.",
+   "head": "MEGATRON'S RECORD",
+   "sub": "1,964 YDS · 2012",
+   "big": "231",
+   "color": "dark",
+   "clip": "../broll/D60_Fantasy_Analytics_5s.mp4"
+  },
+  {
+   "say": "Who breaks a record first? Comment below.",
+   "head": "WHO GETS IT?",
+   "sub": "HUBBARD · SWIFT · JSN",
+   "big": "👇",
+   "color": "red",
+   "clip": "../broll/D60_Touchdown_Celebration_5s.mp4"
+  }
+ ],
+ "broll": [
+  "../broll/D60_Stadium_Red_Fog_6s.mp4",
+  "../broll/D60_Spinning_Football_5s.mp4",
+  "../broll/D60_Player_Tunnel_6s.mp4",
+  "../broll/D60_Stock_Up_5s.mp4",
+  "../broll/D60_Fantasy_Analytics_5s.mp4"
+ ],
+ "intro": "../brand/D60_Intro_Vertical.mp4",
+ "outro": "../brand/D60_Outro_Vertical.mp4"
+}

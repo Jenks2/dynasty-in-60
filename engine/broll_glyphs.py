@@ -4,7 +4,7 @@ from PIL import Image,ImageDraw,ImageFont
 import glob
 F=[f for f in glob.glob('/usr/share/fonts/**/Montserrat-Italic*.ttf',recursive=True)] or glob.glob('/usr/share/fonts/**/Poppins-Bold.ttf',recursive=True)
 N=512;out=[]
-for t in ['5','4','3','2','1','ROOKIE']:
+for t in ['5','4','3','2','1','ROOKIE','D60']:
     S=N*2;f=ImageFont.truetype(F[0],400)
     try:f.set_variation_by_axes([900])
     except Exception:pass

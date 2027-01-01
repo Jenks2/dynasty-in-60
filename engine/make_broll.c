@@ -28,6 +28,7 @@ static inline float seg(float px,float py,float ax,float ay,float bx,float by){p
 static inline float box(float x,float y,float hw,float hh,float r){x=fabsf(x)-hw+r;y=fabsf(y)-hh+r;float ax=x>0?x:0,ay=y>0?y:0;return sqrtf(ax*ax+ay*ay)+fminf(fmaxf(x,y),0)-r;}
 #define RED(k) v3(1.0f*(k),.010f*(k),.012f*(k))
 static float T,PH; // time, phase 0..2pi
+static float SNOW; // 1 = dust the football with snow (scene M)
 
 /* ---------- football ---------- */
 #define BA .95f
@@ -70,6 +71,7 @@ static CA ball(float px,float py,V pos,float sc,const float*m,float expo){ // ca
  white=fmaxf(white,st*.92f);
  alb=v3(mx(alb.x,.85f,white),mx(alb.y,.83f,white),mx(alb.z,.8f,white));
  V N=rott(n,m),vw=mul(rd,-1);
+ if(SNOW>0){float k=SNOW*ss(.50f,.78f,N.y+.45f*(fbm(p.x*9+3,phi*5+8)-.45f)+.12f*(vn(p.x*60,phi*40)-.5f));alb=v3(mx(alb.x,.62f,k),mx(alb.y,.61f,k),mx(alb.z,.64f,k));n=nrm(add(n,mul(v3(vn(p.x*50,phi*30)-.5f,0,vn(p.x*50+9,phi*30)-.5f),.5f*k)));}
  V L1=nrm(v3(-.45f,.8f,-.65f)),L2=nrm(v3(.9f,.15f,.45f)),L3=nrm(v3(-.9f,-.1f,.5f));
  float dl=fmaxf(dot(N,L1),0),ao=.55f+.45f*N.y;
  V hf=nrm(add(L1,vw));float sp=powf(fmaxf(dot(N,hf),0),38)*.55f+powf(fmaxf(dot(N,hf),0),8)*.10f;
@@ -233,7 +235,7 @@ static void confetti(void){ncf=0;float t=T-1.0f;if(t<0)return;
   q->c=e<.5f?v3(.95f,.04f,.035f):e<.82f?v3(.9f,.88f,.86f):v3(.95f,.62f,.10f);}}
 
 /* ---------- text + cards (scenes F-J) ---------- */
-static float GL[6][512][512];
+static float GL[7][512][512];
 static float glyph(int g,float x,float y){float u=(x+1)*256-.5f,v=(1-y)*256-.5f;u=cl(u,0,510);v=cl(v,0,510);int i=u,j=v;u-=i;v-=j;return mx(mx(GL[g][j][i],GL[g][j][i+1],u),mx(GL[g][j+1][i],GL[g][j+1][i+1],u),v);}
 static V over(V c,V k,float a){return add(mul(c,1-a),mul(k,a));}
 static V backdrop(float px,float py,V tint,float k){float f=fbm(px*2.4f+cosf(PH)*.2f,py*2+sinf(PH)*.2f),g=fbm(px*5-sinf(PH)*.2f+5,py*4.5f+cosf(PH)*.2f);float fog=ss(.25f,.8f,f*.6f+g*.5f);float r2=px*px+py*py;
@@ -316,13 +318,151 @@ static V sceneJ(float px,float py){int s=T;if(s>4)s=4;float t=T-s;V c=backdrop(p
  c=add(c,RED((.30f+.6f*expf(-t*7))*expf(-fmaxf(g,0)*15)));V face=mul(v3(.98f,.95f,.93f),.62f+.38f*ss(-.28f,.28f,py));float bev=ss(-.010f,-.002f,g);face=add(face,mul(v3(.5f,.1f,.08f),bev*.5f));c=over(c,face,ss(.0012f,-.0012f,g));
  return add(c,embers(px,py,.6f));}
 
+/* ---------- January set: trophy, bracket, snow game, flyover (scenes K-N) ---------- */
+static float trR(float y){ // trophy profile: radius at height y
+ static const float P[][2]={{-.56f,.215f},{-.52f,.205f},{-.47f,.110f},{-.40f,.048f},{-.33f,.046f},{-.27f,.088f},{-.21f,.046f},{-.16f,.060f},{-.08f,.175f},{.04f,.250f},{.20f,.278f},{.36f,.288f},{.46f,.312f},{.50f,.330f}};
+ const int n=14;if(y<=P[0][0])return P[0][1];for(int i=1;i<n;i++)if(y<P[i][0]){float t=(y-P[i-1][0])/(P[i][0]-P[i-1][0]);float a=P[i>1?i-2:0][1],b=P[i-1][1],c=P[i][1],d=P[i<n-1?i+1:i][1];return b+.5f*t*(c-a+t*(2*a-5*b+4*c-d+t*(3*(b-c)+d-a)));}return P[n-1][1];}
+static float trsd(V p,int*mat){ // 0 silver, 1 gold, 2 black plinth, 3 red enamel
+ float r=sqrtf(p.x*p.x+p.z*p.z);int m=0;float e=.004f,R=trR(p.y),dR=(trR(p.y+e)-trR(p.y-e))/(2*e);float s=(r-R)/sqrtf(1+dR*dR);
+ if(r>.2f&&p.y>.02f&&p.y<.36f){float fx=p.z<0?p.x:-p.x,ib=iconball(fx*.38f,(p.y-.19f)*.38f)/.38f;float U=fx*.8f+(p.y-.19f)*.6f,W2=fabsf(-fx*.6f+(p.y-.19f)*.8f);s-=.008f*ss(.004f,-.006f,ib);if(ib<0){m=3;if((W2<.0045f&&fabsf(U)<.085f)||(W2<.030f&&fabsf(U)<.080f&&fabsf(fr(U/.036f)-.5f)*.036f<.0045f))m=0;}}
+ s=fmaxf(s,fmaxf(p.y-.50f,-.56f-p.y));float d=s;
+ if(fabsf(p.y+.27f)<.035f)m=1;
+ {float a=hypotf(r-.322f,p.y-.495f)-.016f;if(a<d){d=a;m=1;}}
+ {float hx=fabsf(p.x)-.295f,hy=(p.y-.20f)*.82f;float a=hypotf(hypotf(hx,hy)-.165f,p.z)-.021f;if(a<d){d=a;m=0;}}
+ {float q=box(r,p.y+.66f,.285f,.10f,.012f);if(q<d){d=q;m=2;if(fabsf(p.y+.66f)<.010f)m=3;}}
+ if(mat)*mat=m;return d;}
+static V trenv(V d){float az=atan2f(d.x,-d.z)+.10f*sinf(PH);V c=mul(v3(1.f,.97f,.97f),d.y>-.12f?.10f+.30f*ss(-.12f,.75f,d.y):.03f+.34f*ss(-.14f,-.95f,d.y));
+ c=add(c,mul(v3(1.f,.96f,.93f),1.25f*ss(.55f,.92f,d.y)));
+ float el=ss(-.55f,-.25f,d.y)*ss(.95f,.6f,d.y);
+ c=add(c,mul(v3(1.5f,1.44f,1.4f),el*(ss(.20f,.13f,fabsf(az+.78f))+.55f*ss(.09f,.05f,fabsf(az-.62f)))));
+ c=add(c,RED(1.15f*el*ss(.62f,.25f,fabsf(fabsf(az)-1.9f))));
+ c=add(c,RED(.10f*ss(-.05f,-.7f,d.y)));return c;}
+static V sceneK(float px,float py){float occ=0;V c=backdrop(px,py,RED(1.f),.75f);
+ float cy=py-.06f,an=atan2f(cy,px)/(2*PI),r=sqrtf(px*px+cy*cy);
+ float w=fabsf(fr(an*14+2*T/DUR)-.5f)*2,w2=fabsf(fr(an*9-T/DUR)-.5f)*2; // turning sunburst
+ c=add(c,RED((.34f*ss(.35f,.75f,w)+.16f*ss(.4f,.9f,w2))*expf(-r*1.9f)*ss(.0f,.35f,r)));c=add(c,v3(.34f*expf(-r*r*9),.03f*expf(-r*r*9),.026f*expf(-r*r*9)));
+ {float q=fabsf(py+.60f);c=add(c,RED(.30f*expf(-q*q*40)*expf(-px*px*5)));}
+ if(fabsf(px)<.50f&&py>-.86f&&py<.56f){V a={0,0,0};float al=0;const float yaw=PI*T/DUR+.25f,k=cosf(yaw),s=sinf(yaw);
+  for(int q=0;q<4;q++){float X=px+((q&1)-.5f)*.00052f,Y=py+((q>>1)-.5f)*.00052f;V rd=nrm(v3(X,Y+.02f,3.1f));V ro=v3(0,-.04f,-3.2f);float t=2.5f;int hit=0;V p;
+   V lo=v3(ro.x*k+ro.z*s,ro.y,-ro.x*s+ro.z*k),ld=v3(rd.x*k+rd.z*s,rd.y,-rd.x*s+rd.z*k);
+   for(int i=0;i<90&&t<4.f;i++){p=add(lo,mul(ld,t));float d=trsd(p,0);if(d<.0006f){hit=1;break;}t+=d*.72f;}
+   if(!hit)continue;int m;float e=.0016f,d0=trsd(p,&m);V n=nrm(v3(trsd(add(p,v3(e,0,0)),0)-d0,trsd(add(p,v3(0,e,0)),0)-d0,trsd(add(p,v3(0,0,e)),0)-d0));
+   V N=v3(n.x*k-n.z*s,n.y,n.x*s+n.z*k);V R=sub(rd,mul(N,2*dot(rd,N)));float fre=powf(1-fmaxf(-dot(rd,N),0),4);V E=trenv(R);float df=fmaxf(dot(N,nrm(v3(-.5f,.7f,-.6f))),0);V o;
+   if(m==0)o=add(mul(E,.80f),v3(.035f+.14f*df,.033f+.13f*df,.034f+.13f*df));
+   else if(m==1)o=add(v3(E.x*.95f,E.y*.58f,E.z*.16f),v3(.10f+.24f*df,.055f+.14f*df,.008f+.02f*df));
+   else if(m==2)o=add(mul(E,.10f+.5f*fre),mul(v3(.03f,.028f,.03f),.4f+df));
+   else o=add(mul(E,.14f),RED(.35f+.65f*df));
+   o=add(o,RED(fre*.5f));a=add(a,mul(o,.25f));al+=.25f;}
+  c=add(mul(c,1-al),a);occ=al;}
+ // four-point glints
+ for(int i=0;i<3;i++){static const float G[3][3]={{-.215f,.50f,.1f},{.20f,.10f,.45f},{-.06f,-.215f,.75f}};float k=powf(fmaxf(0,cosf(PH-2*PI*G[i][2])),14);if(k<.01f)continue;float x=fabsf(px-G[i][0]),y=fabsf(py-G[i][1]);c=add(c,mul(v3(1.f,.93f,.9f),k*(1.2f*expf(-(x*x+y*y)*2600)+.9f*expf(-x*30-y*420)+.9f*expf(-y*30-x*420))));}
+ return add(c,embers(px,py,.8f*(1-.85f*occ)));}
+
+static V slot(V c,float x,float y,float w,float h,float on,float k){float d=box(x,y,w,h,.014f);c=add(c,RED(.30f*on*expf(-fmaxf(d,0)*26)));
+ V b=add(v3(.016f,.014f,.016f),RED(.05f+.42f*on*(.55f+.45f*y/h)));c=over(c,b,ss(.0011f,-.0011f,d)*.96f);
+ V ln=add(v3(.10f,.085f,.09f),mul(v3(1.1f,.95f,.92f),on));c=over(c,ln,ss(.0036f,.0018f,fabsf(d+.002f))*(.55f+.45f*on));
+ // helmet badge + blank name bars
+ float hx=(x+w-h*.95f)/h,hy=y/h;float hr=sqrtf(hx*hx+hy*hy)-.52f;V ink=add(v3(.16f,.15f,.155f),mul(v3(.78f,.76f,.74f),on));float aa=.0012f/h;
+ c=over(c,ink,ss(aa,-aa,fmaxf(hr,-(box(hx-.42f,hy+.20f,.34f,.20f,.06f)))));c=over(c,ink,ss(aa,-aa,fmaxf(fabsf(hy+.22f)-.05f,fabsf(hx-.36f)-.30f)));
+ float bw=(w-h*.95f)*.80f;float bx=x-h*.72f;c=over(c,ink,ss(.0011f,-.0011f,box(bx,y-h*.24f,bw*(.80f+.2f*k),h*.13f,.004f)));c=over(c,ink,ss(.0011f,-.0011f,box(bx+bw*.30f,y+h*.28f,bw*.55f,h*.09f,.003f))*.55f);return c;}
+// energy running along an elbow connector (a -> corner -> b); pr 0..1, glow after it has passed
+static V wire(V c,float px,float py,float ax,float ay,float bx,float by,float pr,float fade){float mxx=(ax+bx)*.5f;float L1=fabsf(mxx-ax),L2=fabsf(by-ay),L3=fabsf(bx-mxx),L=L1+L2+L3;
+ float P[4][2]={{ax,ay},{mxx,ay},{mxx,by},{bx,by}},S[4]={0,L1,L1+L2,L};float d=1e3f,l=1e3f,hx=ax,hy=ay,g=pr*L;
+ for(int i=0;i<3;i++){d=fminf(d,seg(px,py,P[i][0],P[i][1],P[i+1][0],P[i+1][1]));if(g>S[i]){float f=fminf(1,(g-S[i])/fmaxf(S[i+1]-S[i],1e-4f));hx=mx(P[i][0],P[i+1][0],f);hy=mx(P[i][1],P[i+1][1],f);l=fminf(l,seg(px,py,P[i][0],P[i][1],hx,hy));}}
+ c=over(c,v3(.13f,.10f,.105f),ss(.0036f,.0016f,d));if(pr>0){c=add(c,RED(fade*(1.2f*ss(.0062f,.0026f,l)+.28f*expf(-l*34))));c=add(c,mul(v3(.7f,.55f,.5f),fade*ss(.0026f,.0008f,l)));
+  if(pr<1){float q=hypotf(px-hx,py-hy);c=add(c,v3(1.5f*expf(-q*q*6000)+.6f*expf(-q*24),1.3f*expf(-q*q*6000)+.03f*expf(-q*24),1.2f*expf(-q*q*6000)+.03f*expf(-q*24)));}}return c;}
+static V sceneL(float px,float py){V c=backdrop(px,py,RED(1.f),.55f);
+ {float a=fabsf(fr((px+py)*9)-.5f);c=add(c,RED(.018f*ss(.10f,.04f,a)));}
+ const float out=ss(4.95f,4.45f,T);float y0=py-.03f;float z=1+.035f*sinf(PI*T/DUR)*sinf(PI*T/DUR);px/=z;y0/=z;
+ const float Y1[4]={.54f,.24f,-.24f,-.54f},Y2[2]={.39f,-.39f};static const int win[2][4]={{1,0,0,1},{0,1,1,0}};static const int win2[2]={0,1};
+ float fin=ss(2.95f,3.15f,T)*out,t3=T-3.05f,fl=t3>0?expf(-t3*3.f):0;
+ for(int s=0;s<2;s++){float sg=s?1:-1;float x1=sg*.435f,x2=sg*.285f;
+  for(int i=0;i<4;i++)if(!win[s][i])c=wire(c,px,y0,x1-sg*.095f,Y1[i],x2,Y2[i/2],0,0);
+  for(int i=0;i<4;i++)if(win[s][i])c=wire(c,px,y0,x1-sg*.095f,Y1[i],x2,Y2[i/2],ss(.35f+.12f*i+.06f*s,1.0f+.12f*i+.06f*s,T),out);
+  for(int i=0;i<2;i++){int w=win2[s]==i;if(!w)c=wire(c,px,y0,x2-sg*.0f,Y2[i]-(i?-1:1)*.045f,sg*.14f,0,0,0);}
+  for(int i=0;i<2;i++){int w=win2[s]==i;if(w)c=wire(c,px,y0,x2-sg*.0f,Y2[i]-(i?-1:1)*.045f,sg*.14f,0,ss(1.85f,2.95f,T),out);}
+  for(int i=0;i<4;i++){float on=win[s][i]?ss(.10f+.12f*i,.35f+.12f*i,T)*out:0;c=slot(c,px-x1,y0-Y1[i],.100f,.047f,on,h1(i*3+s));}
+  for(int i=0;i<2;i++){float on=ss(1.05f+.24f*i,1.30f+.24f*i,T)*out*(win2[s]==i?1:1-.75f*ss(1.75f,2.0f,T));c=slot(c,px-x2,y0-Y2[i],.112f,.052f,on,h1(i*5+s+9));}}
+ // centre: the final
+ float r=hypotf(px,y0);float d=r-.150f;c=add(c,RED((.10f+.55f*fin+1.1f*fl)*expf(-fmaxf(d,0)*(11-4*fl))));c=over(c,add(v3(.016f,.013f,.015f),RED(.50f*fin*(1.1f-r*3.5f)+.05f)),ss(.0011f,-.0011f,d));
+ float an=fr(atan2f(px,y0)/(2*PI)+1);float sp=expf(-fr(an*2-3*T/DUR)*3.2f);c=over(c,add(v3(.22f,.19f,.19f),add(mul(v3(.9f,.86f,.84f),fin),RED(.8f*sp*(1-fin)))),ss(.0011f,-.0011f,fabsf(d)-.0055f));
+ c=over(c,v3(.08f,.07f,.075f),ss(.0011f,-.0011f,fabsf(r-.128f)-.0015f));
+ {float k=.60f/(1+.18f*fl);float ib=iconball(px*k,y0*k)/k;float U=(px*.8f+y0*.6f)*k,W2=fabsf(-px*.6f+y0*.8f)*k;float ln=fmaxf(ss(.0026f,.0012f,W2)*ss(.034f,.031f,fabsf(U)),ss(.0026f,.0012f,fabsf(fr(U/.0145f+.5f)-.5f)*.0145f)*ss(.032f,.030f,fabsf(U))*ss(.0125f,.010f,W2));V ink=add(v3(.24f,.23f,.235f),mul(v3(.74f,.72f,.70f),fin));c=over(c,ink,ss(.0012f,-.0012f,ib)*(1-ln));}
+ c=add(c,mul(v3(1,.6f,.52f),fl*.55f*expf(-r*5)));if(t3>0){float rr=.15f+t3*.75f,k=fabsf(r-rr);c=add(c,RED(.9f*expf(-k*k/.0005f)*expf(-t3*2.4f)));}
+ return add(c,embers(px,py,.55f));}
+
+static V flakes(float px,float py,int near){V c={0,0,0};
+ for(int L=near?4:0;L<(near?6:4);L++){static const float K[6]={17,12.5f,9,6.5f,3.4f,2.1f},RR[6]={.0016f,.0021f,.0028f,.0037f,.0085f,.0150f},A[6]={.30f,.42f,.55f,.72f,.30f,.17f};
+  float k=K[L];int per=(int)(k*(L<4?1.5f+.22f*L:2.6f+.5f*(L-4)))+2;float y=py*k+T/DUR*per;int iy=(int)floorf(y)%per;if(iy<0)iy+=per;
+  float x=px*k+(.10f*L+.25f)*sinf(PH+iy*2.3f+L)+py*(.9f+.3f*L)+L*7.3f;int ix=floorf(x);float a=h2(ix+L*131,iy*3+1),b=h2(ix+L*71,iy*3+2),e=h2(ix+L*37,iy*3+3);if(e<(L<4?.25f:.5f))continue;
+  float dx=(fr(x)-.2f-.6f*a)/k,dy=(fr(y)-.2f-.6f*b)/k;float R=RR[L]*(.7f+.6f*a);float q=sqrtf(dx*dx+dy*dy)/R;float g=L<4?expf(-q*q*.9f):ss(1.25f,.35f,q);c=add(c,mul(v3(1.f,.97f,.97f),g*A[L]*(.6f+.4f*b)));}
+ return c;}
+static V sceneM(float px,float py){const float hor=-.03f;V c=stadium(px,py,hor,0,.45f,1.f);
+ float u=px,g=0;
+ if(py<hor){float z=.16f/(hor-py+.0025f),x=px*z;float b1=fbm(x*9+40,z*7),b2=fbm(x*9+40.25f,z*7+.35f);float cov=ss(.06f,.24f,fbm(x*5+11,z*3.2f+3)*.75f+.10f+.12f*vn(x*60,z*40));
+  float bump=cl((b1-b2)*5.f+(fbm(x*46,z*34)-fbm(x*46+.4f,z*34+.5f))*2.6f*ss(2.5f,.4f,z),-.6f,.9f);float lt=expf(-z*.28f)*(1.f-.5f*fabsf(px))*(.16f+.95f*ss(-.95f,-.22f,py));float sp=vn(px*520,py*900);
+  V s=mul(v3(.66f,.65f,.69f),(.58f+.62f*bump+.22f*sp*ss(3.f,.3f,z))*lt);s=add(s,RED(.34f*ss(.25f,2.4f,z)));c=over(c,s,cov*ss(6.f,2.5f,z));}
+ (void)u;(void)g;
+ c=add(c,flakes(px,py,0)); // flakes behind the ball
+ const float gy=-.315f;{float ex=(px-.02f)/.40f,ey=(py-gy)/.050f;float q=ex*ex+ey*ey;c=mul(c,1-.72f*expf(-q*1.3f)*ss(gy-.05f,gy+.01f,py));}
+ V a={0,0,0};float al=0;SNOW=1;for(int s=0;s<2;s++){CA b=ball(px+(s-.5f)*.00052f,py+(s-.5f)*.0005f,BP,BS,M,1.05f);a=add(a,mul(b.c,b.a*.5f));al+=b.a*.5f;}SNOW=0;
+ // drift in front of the ball
+ float dl=gy-.012f+.012f*sinf(px*9+1)+.060f*fbm(px*11,3)+.012f*vn(px*70,9);float dr=ss(.006f,-.006f,py-dl);
+ {float m=dr*expf(-powf((px-.01f)/.36f,4))*ss(dl-.15f,dl-.01f,py);c=over(c,mul(v3(.60f,.585f,.62f),.55f+.42f*ss(dl-.06f,dl,py)+.35f*(fbm(px*26,py*40)-.45f)+.10f*vn(px*420,py*420)),m);}
+ c=add(mul(c,1-al*(1-dr)),mul(a,(1-dr)));
+ return add(c,flakes(px,py,1));}
+
+static V CP,CX,CY,CZ;static float LP[40][3];
+static float bowlE(float x,float z){return powf(powf(fabsf(x)/.385f,2.7f)+powf(fabsf(z)/.735f,2.7f),1/2.7f);}
+static float bowlH(float e){if(e<1)return 0;if(e<1.27f)return .03f+(e-1)*.55f;if(e<1.68f)return .215f+(e-1.27f)*1.08f;if(e<1.72f)return .69f;return 0;}
+static V sceneN(float px,float py){V rd=nrm(add(add(mul(CX,px),mul(CY,py)),mul(CZ,1.8f)));V c=v3(.004f,.004f,.006f);
+ float t=rd.y<-.01f?fmaxf((.72f-CP.y)/rd.y,0):-1;
+ if(t>=0){V p;float e=0,tp=t;for(int i=0;i<160;i++){p=add(CP,mul(rd,t));e=bowlE(p.x,p.z);float d=p.y-bowlH(e);if(d<.0006f)break;tp=t;t+=fmaxf(.0022f,d*.34f);if(p.y<0)break;}
+  for(int i=0;i<7;i++){float m=(t+tp)*.5f;p=add(CP,mul(rd,m));if(p.y<bowlH(bowlE(p.x,p.z)))t=m;else tp=m;}
+  p=add(CP,mul(rd,t));e=bowlE(p.x,p.z);float aa=t/1.8f/960.f*1.1f;float h=bowlH(e);float th=atan2f(p.z/.735f,p.x/.385f)/(2*PI);
+  float X=p.x,Z=p.z;
+  if(e<1.0f){ // field
+   float turf=vn(X*420,Z*420)*.6f+vn(X*150,Z*150)*.4f;float st=fr(Z*10)<.5f?1.f:.74f;c=mul(v3(.050f,.053f,.052f),(.55f+.8f*turf)*st*1.25f);
+   float in=box(X,Z,.267f,.60f,.001f);if(in<0){float az=fabsf(Z);
+     if(az>.5f){float s=fabsf(fr((X+Z*(Z>0?1:-1))*11)-.5f);c=RED(.34f+.22f*ss(.22f,.28f,s));}
+     float l=0;if(az<.505f){l=ss(.0030f+aa,.0030f-aa,fabsf(fr(Z*10+.5f)-.5f)*.1f);float ha=ss(.0016f+aa,.0016f-aa*.5f,fabsf(fr(Z*50+.5f)-.5f)*.02f);l=fmaxf(l,.8f*ha*ss(.008f,.006f,fabsf(fabsf(X)-.055f)));l=fmaxf(l,.8f*ha*ss(.008f,.006f,fabsf(fabsf(X)-.252f)));}
+     float q=hypotf(X,Z);l*=ss(.128f,.134f,q);c=over(c,v3(.72f,.70f,.69f),l);
+     // D60 midfield mark
+     if(q<.15f){c=over(c,v3(.018f,.014f,.016f),ss(aa,-aa,q-.118f));c=over(c,RED(1.f),ss(aa,-aa,fabsf(q-.118f)-.006f));float gs=.115f;float G=glyph(6,cl(X/gs,-1,1),cl(Z/gs,-1,1))*gs;c=over(c,v3(.95f,.93f,.91f),ss(aa,-aa,G));}}
+   c=over(c,v3(.80f,.78f,.77f),ss(aa,-aa,fabsf(in-.006f)-.005f));
+   if(in>.011f)c=add(mul(v3(.020f,.018f,.020f),.8f+.5f*turf),RED(.10f*ss(.75f,1.f,e)));
+   c=mul(c,1.25f-.45f*ss(0,1,e));}
+  else if(h>0&&p.y<h-.012f&&e<1.72f){ // vertical faces: LED ribbons
+   float a=fr(th*6-T*.25f);c=add(RED(.55f+.9f*ss(.35f,.5f,fabsf(a-.5f))),v3(.05f,.03f,.03f));c=mul(c,e<1.1f?.9f:1.15f);if(e>1.6f){float fin=fabsf(fr(th*96)-.5f);c=add(v3(.014f,.011f,.013f),mul(v3(.085f,.06f,.063f),ss(.20f,.12f,fin)*(.35f+p.y)));c=add(c,RED(.34f*expf(-p.y*9)*(.5f+.5f*ss(.25f,.1f,fin))));c=add(c,RED(1.2f*ss(.014f,.008f,fabsf(p.y-.47f))*(.55f+.45f*ss(.3f,.5f,fabsf(a-.5f)))));c=add(c,RED(.16f*expf(-fabsf(p.y-.47f)*16)));}}
+  else if(e<1.68f){ // stands
+   float up=e>1.27f;float row=e*70,cx=th*(up?520:420);int ri=floorf(row),ci=floorf(cx);float r=h2(ri+900,ci+700),r2=h2(ci+33,ri+71);float dx=fr(cx)-.5f,dy=fr(row)-.5f;float dt=expf(-(dx*dx+dy*dy)*7);
+   float ais=ss(.03f,.07f,fabsf(fr(th*(up?44:36))-.5f));float lt=up?.50f+.35f*(1.68f-e)/.41f:1.f-.35f*(e-1)/.27f;
+   c=mul(v3(.022f,.018f,.020f),lt);c=add(c,mul(r>.60f?v3(.62f,.030f,.026f):r>.50f?v3(.42f,.40f,.40f):v3(.10f,.075f,.08f),dt*lt*ais*(.4f+.6f*r2)));c=add(c,mul(v3(.07f,.06f,.06f),(1-ais)*lt));
+   if(r2>.985f){float k=powf(fmaxf(0,sinf(T*(3+4*r)+r*900)),20);c=add(c,mul(v3(1.3f,1.2f,1.15f),dt*k));}
+   c=add(c,RED(.10f*expf(-fabsf(e-1.27f)*18)));}
+  else if(e<1.73f){c=v3(.16f,.14f,.145f);if(p.y<.6f)c=v3(.03f,.02f,.022f);}
+  else{ // outside: lots and red haze
+   float q=e-1.72f;float f=fbm(X*1.7f+T*.05f,Z*1.7f);c=add(c,RED(.55f*expf(-q*2.6f)*(.25f+f)+.05f*f));
+   int gx=floorf(X*24),gz=floorf(Z*24);float r=h2(gx+400,gz+90);float a=fr(X*24)-.5f,b=fr(Z*24)-.5f;float rd1=fminf(fabsf(fr(X*1.5f+.25f)-.5f),fabsf(fr(Z*1.1f)-.5f));
+   if(r>.60f)c=add(c,mul(r>.9f?v3(.9f,.8f,.75f):v3(.55f,.05f,.04f),expf(-(a*a+b*b)*70)*.55f*ss(.25f,.55f,q)*expf(-q*.35f)));
+   c=add(c,mul(v3(.20f,.10f,.09f),ss(.016f,.006f,rd1)*.5f*ss(.25f,.6f,q)*expf(-q*.5f)));}
+  }
+ for(int i=0;i<28;i++){if(LP[i][2]<=0)continue;float dx=px-LP[i][0],dy=py-LP[i][1],s=LP[i][2];float q=sqrtf(dx*dx+dy*dy)/s;c=add(c,mul(v3(1.f,.95f,.92f),1.5f*expf(-q*q*9000)+.13f*expf(-q*34)+.16f*expf(-fabsf(dy/s)*170-fabsf(dx/s)*14)));}
+ float hz=fbm(px*2.2f+T*.06f,py*2.2f-T*.05f);c=add(c,RED(.10f*hz*hz*ss(.1f,.9f,fabsf(py))));
+ return add(c,embers(px,py,.45f));}
+static void camN(void){float k=T/DUR;k=k*.35f+.65f*ss(-.15f,1.1f,k)/ss(-.15f,1.1f,1.f);float D=mx(4.5f,2.05f,k),el=mx(.72f,1.12f,k),yaw=mx(-.62f,.10f,k);
+ CP=v3(D*cosf(el)*sinf(yaw),D*sinf(el),-D*cosf(el)*cosf(yaw));CZ=nrm(mul(CP,-1));CX=nrm(v3(CZ.z,0,-CZ.x));CY=v3(CZ.y*CX.z-CZ.z*CX.y,CZ.z*CX.x-CZ.x*CX.z,CZ.x*CX.y-CZ.y*CX.x);
+ for(int i=0;i<28;i++){float a=2*PI*(i+.5f)/28;float cx=cosf(a),sz=sinf(a);float e=bowlE(cx*.385f,sz*.735f);V p=v3(cx*.385f*1.70f/e,.72f,sz*.735f*1.70f/e);V q=sub(p,CP);float z=dot(q,CZ);LP[i][0]=dot(q,CX)/z*1.8f;LP[i][1]=dot(q,CY)/z*1.8f;LP[i][2]=z>0?3.6f/z:0;}}
+
 int main(int ac,char**av){char s=av[1][0];int f0=atoi(av[2]),f1=atoi(av[3]),st=atoi(av[4]);static float buf[H][W][3];static unsigned char out[H][W][3];
  if(s>'E'){FILE*g=fopen(ac>5?av[5]:"glyphs.bin","rb");if(!g||fread(GL,1,sizeof GL,g)!=sizeof GL){fprintf(stderr,"run glyphs.py first\n");return 1;}fclose(g);}
  for(int f=f0;f<f1;f+=st){T=(float)f/FPS;PH=2*PI*T/DUR;flash=0;
   if(s=='B'){frame(v3(.80f+.10f*cosf(PH),.50f+.12f*sinf(PH),-.38f+.22f*sinf(PH)),-.3f-PH*2,M);BP=v3(0,.02f*sinf(PH*2),3.55f-.12f*cosf(PH));BS=.90f;}
   if(s=='E'){float k=T/1.0f;float u=cl(k,0,2.2f);BP=v3(mx(-.18f,.0f,fminf(u,1.4f)),-1.15f+2.05f*u-.62f*u*u,2.2f+4.6f*u);BS=.42f;ballfront=T<1.0f;BS*=ss(1.75f,1.25f,T);if(T>1.7f)BP.z=-50;frame(v3(.25f,cosf(T*11),sinf(T*11)),.6f,M);flash=T<1?0:expf(-(T-1)*3.2f);confetti();}
+  if(s=='M'){frame(v3(.86f,.20f+.01f*sinf(PH),-.34f),-.95f,M);BP=v3(.01f,-.255f,3.0f-.06f*cosf(PH));BS=.70f;}
+  if(s=='N')camN();
   #pragma omp parallel for schedule(dynamic,16)
-  for(int y=0;y<H;y++)for(int x=0;x<W;x++){float px=(x+.5f-W*.5f)/(H*.5f),py=-(y+.5f-H*.5f)/(H*.5f);V c=s=='A'?sceneA(px,py):s=='B'?sceneB(px,py):s=='C'?sceneC(px,py):s=='D'?sceneD(px,py):s=='F'?sceneF(px,py):s=='G'?stock(px,py,1):s=='H'?stock(px,py,0):s=='I'?sceneI(px,py):s=='J'?sceneJ(px,py):sceneE(px,py);buf[y][x][0]=c.x;buf[y][x][1]=c.y;buf[y][x][2]=c.z;}
+  for(int y=0;y<H;y++)for(int x=0;x<W;x++){float px=(x+.5f-W*.5f)/(H*.5f),py=-(y+.5f-H*.5f)/(H*.5f);V c=s=='A'?sceneA(px,py):s=='B'?sceneB(px,py):s=='C'?sceneC(px,py):s=='D'?sceneD(px,py):s=='F'?sceneF(px,py):s=='G'?stock(px,py,1):s=='H'?stock(px,py,0):s=='I'?sceneI(px,py):s=='J'?sceneJ(px,py):s=='K'?sceneK(px,py):s=='L'?sceneL(px,py):s=='M'?sceneM(px,py):s=='N'?sceneN(px,py):sceneE(px,py);buf[y][x][0]=c.x;buf[y][x][1]=c.y;buf[y][x][2]=c.z;}
   if(s=='E')for(int i=0;i<ncf;i++){CF*q=&cf[i];float R=(q->w+q->h)*1.1f;int x0=(q->x-R)*H/2+W/2,x1=(q->x+R)*H/2+W/2+1,y0=H/2-(q->y+R)*H/2,y1=H/2-(q->y-R)*H/2+1;float cs=cosf(q->r),sn=sinf(q->r);
    for(int y=y0<0?0:y0;y<=y1&&y<H;y++)for(int x=x0<0?0:x0;x<=x1&&x<W;x++){float px=(x+.5f-W*.5f)/(H*.5f)-q->x,py=-(y+.5f-H*.5f)/(H*.5f)-q->y;float a=px*cs+py*sn,b=-px*sn+py*cs;float m=ss(.0011f,-.0011f,fmaxf(fabsf(a)-q->w,fabsf(b)-q->h));if(m>0){V k=mul(q->c,q->sh);buf[y][x][0]=mx(buf[y][x][0],k.x,m);buf[y][x][1]=mx(buf[y][x][1],k.y,m);buf[y][x][2]=mx(buf[y][x][2],k.z,m);}}}
   #pragma omp parallel for

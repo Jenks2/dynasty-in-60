@@ -1,0 +1,22 @@
+{
+ "voice": "am_michael",
+ "speed": 1.1,
+ "beats": [
+  {"say": "Every dynasty manager's New Year's resolution.", "head": "EVERY DYNASTY MANAGER'S\nNEW YEAR'S RESOLUTION", "big": "🎆", "color": "red", "clip": "../broll/D60_Stadium_Lights_5s.mp4"},
+  {"say": "New year, new me. No more overpaying for running backs.", "head": "\"NEW YEAR, NEW ME\"", "sub": "NO MORE OVERPAYING FOR RBs", "big": "🙅", "color": "dark"},
+  {"say": "I will never trade a first round pick again.", "head": "NEVER TRADING\nA 1ST AGAIN", "big": "1ST", "color": "dark", "cap": "I will never trade a 1st-round pick again."},
+  {"say": "Saturday night, Chiefs at Chargers. Already scrolling the trade block.", "head": "CHIEFS AT CHARGERS", "sub": "ALREADY ON THE TRADE BLOCK", "big": "📱", "color": "dark", "clip": "../broll/D60_Trade_Swap_5s.mp4"},
+  {"say": "Sunday, Lions at Bears. Trades his twenty twenty-seven first for a twenty-eight year old running back.", "head": "TRADES HIS 2027 1ST", "sub": "FOR A 28-YEAR-OLD RB", "big": "💀", "color": "red", "cap": "Sunday, Lions at Bears. Trades his 2027 1st for a 28-year-old RB.", "clip": "../broll/D60_Stock_Down_5s.mp4"},
+  {"say": "Resolution lasted two days.", "head": "RESOLUTION LASTED", "big": "2 DAYS", "color": "dark", "cap": "Resolution lasted 2 days."},
+  {"say": "Then does twelve rookie mock drafts before Monday.", "head": "12 ROOKIE MOCKS", "sub": "BEFORE MONDAY", "big": "🤓", "color": "dark", "cap": "Then does 12 rookie mock drafts before Monday.", "clip": "../broll/D60_Rookie_Spotlight_5s.mp4"},
+  {"say": "What's your dynasty resolution for twenty twenty-seven? Drop it in the comments.", "head": "YOUR 2027 DYNASTY\nRESOLUTION?", "big": "👇", "color": "red", "cap": "What's your dynasty resolution for 2027? Drop it in the comments."}
+ ],
+ "broll": [
+  "../broll/D60_Football_Closeup_6s.mp4",
+  "../broll/D60_Playbook_Routes_6s.mp4",
+  "../broll/D60_Spinning_Football_5s.mp4",
+  "../broll/D60_Stadium_Red_Fog_6s.mp4"
+ ],
+ "badge": "../brand/d60_profile_v2.png",
+ "outro": "../brand/D60_Outro_Vertical.mp4"
+}

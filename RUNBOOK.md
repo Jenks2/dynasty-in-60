@@ -46,9 +46,6 @@ shorts/               ← finished MP4 + spec JSON for each Short
 | D60_Player_Tunnel_6s | player walking out of tunnel | hype / buy beats |
 | D60_Playbook_Routes_6s | playbook route diagrams | explaining / ranking beats |
 | D60_Football_Closeup_6s | football close-up | any beat |
-| D60_Stadium_Flyover_10s | aerial push-in to a stadium with the D60 logo at midfield | beat 1 hook (pin with `"clip"`) or the last CTA beat |
-| D60_War_Room_Screens_8s | dark draft war room, wall of stat charts | stats, rankings, trade-value, Buy/Sell beats |
-| D60_Red_Light_Tunnel_5s | red light streaks rushing at camera | "breaking" / hot take / big-number reveal beats |
 | D60_Stadium_Lights_5s | black turf stadium, sweeping white/red light beams, red fog (loops) | hook or scene-setting beats |
 | D60_Spinning_Football_5s | 3D leather football spinning in a red ring (loops) | any beat, moving between players |
 | D60_Red_Streaks_Transition_5s | red light streaks on black, white-hot wipe at 2.5s (loops) | topic changes, "breaking" / hot take beats |
@@ -59,9 +56,15 @@ shorts/               ← finished MP4 + spec JSON for each Short
 | D60_Stock_Down_5s | red arrow falling over shrinking bars, lands at 1.5s (does not loop; beats under 5s) | SELL beats, fallers |
 | D60_Rookie_Spotlight_5s | spinning "ROOKIE" card with a generic player silhouette under a spotlight (loops) | rookies, prospects, draft picks |
 | D60_Countdown_5s | 5-4-3-2-1, one number per second (starts at 5) | hook of a top-5 list. Not behind a beat whose `big` is a number |
+| D60_Championship_Trophy_5s | silver cup with a red football emblem turning in front of red light rays (loops) | league winners, #1 reveals, "win your league" beats |
+| D60_Playoff_Bracket_5s | blank bracket lighting up round by round, the final flashes at 3s (loops) | playoffs, matchups, "who you got?" beats |
+| D60_Snow_Game_5s | snow-dusted football on a snowy field under stadium lights, snow falling (loops) | January hooks, scene-setting, cold-weather beats |
+| D60_Night_Flyover_5s | push-in over a night stadium to the D60 logo at midfield (does not loop; use on beats under 5s) | beat 1 hook (pin with `"clip"`) or the last CTA beat |
 
-The `D60_*_5s` clips from Stadium_Lights down are 1080x1920, 30fps, drawn by `engine/make_broll.c`, scenes A–J in table order.
-Redraw one (about 75 seconds each on 2 cores):
+Retired 2027-01-01 (CapCut AI watermark): Stadium_Flyover_10s, War_Room_Screens_8s, Red_Light_Tunnel_5s. Older specs in `shorts/` still name them; swap in Night_Flyover, Fantasy_Analytics and Red_Streaks_Transition before re-rendering one.
+
+The `D60_*_5s` clips from Stadium_Lights down are 1080x1920, 30fps, drawn by `engine/make_broll.c`, scenes A–N in table order.
+Redraw one (1–4 minutes each on 2 cores):
 ```
 cd engine && gcc -O3 -march=native -ffast-math -fopenmp make_broll.c -o /tmp/broll -lm && python3 broll_glyphs.py /tmp/glyphs.bin
 /tmp/broll F 0 150 1 /tmp/glyphs.bin | ffmpeg -y -f rawvideo -pix_fmt rgb24 -s 1080x1920 -r 30 -i - -an -vf "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p" -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:v libx264 -preset medium -crf 20 -maxrate 9M -bufsize 14M -movflags +faststart ../broll/D60_Name_5s.mp4

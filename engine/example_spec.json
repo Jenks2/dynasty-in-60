@@ -7,7 +7,7 @@
    "head": "EVERY DYNASTY MANAGER\nIN DECEMBER",
    "big": "🎄",
    "color": "red",
-   "clip": "../broll/D60_Stadium_Flyover_10s.mp4"
+   "clip": "../broll/D60_Night_Flyover_5s.mp4"
   },
   {
    "say": "Gets eliminated in week fourteen.",
@@ -30,7 +30,7 @@
    "big": "14",
    "color": "dark",
    "cap": "Sends 14 trade offers in one night.",
-   "clip": "../broll/D60_War_Room_Screens_8s.mp4"
+   "clip": "../broll/D60_Fantasy_Analytics_5s.mp4"
   },
   {
    "say": "Will only accept twenty twenty-seven picks.",
@@ -38,7 +38,7 @@
    "big": "2027",
    "color": "green",
    "cap": "Will only accept 2027 picks.",
-   "clip": "../broll/D60_Red_Light_Tunnel_5s.mp4"
+   "clip": "../broll/D60_Red_Streaks_Transition_5s.mp4"
   },
   {
    "say": "And says next year is definitely his year.",
@@ -55,9 +55,9 @@
  ],
  "broll": [
   "../broll/D60_Stadium_Red_Fog_6s.mp4",
-  "../broll/D60_War_Room_Screens_8s.mp4",
+  "../broll/D60_Fantasy_Analytics_5s.mp4",
   "../broll/D60_Player_Tunnel_6s.mp4",
-  "../broll/D60_Red_Light_Tunnel_5s.mp4",
+  "../broll/D60_Red_Streaks_Transition_5s.mp4",
   "../broll/D60_Football_Closeup_6s.mp4"
  ],
  "intro": "../brand/D60_Intro_Vertical.mp4",
